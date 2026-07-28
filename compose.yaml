@@ -1,0 +1,28 @@
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    container_name: intelligence-db
+
+    environment:
+      POSTGRES_USER: vault
+      POSTGRES_PASSWORD: vault
+      POSTGRES_DB: intelligence
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - intelligence_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U vault -d intelligence",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  intelligence_data:
