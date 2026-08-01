@@ -6,11 +6,11 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-from app.db.base import Base
-from app.core.config import settings
-from app.model.note_link import NoteLink
-from app.model.note import Note
-from app.model.chunk import Chunk
+from app.db.Base import Base
+from app.core.Config import settings
+from app.model.NoteLink import NoteLink
+from app.model.Note import Note
+from app.model.Chunk import Chunk
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

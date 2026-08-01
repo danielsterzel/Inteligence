@@ -1,5 +1,4 @@
-
-from app.db.base import Base
+from app.db.Base import Base
 
 from typing import TYPE_CHECKING
 
@@ -12,8 +11,8 @@ from datetime import datetime
 import uuid
 
 if TYPE_CHECKING:
-    from app.model.chunk import Chunk
-    from app.model.note_link import NoteLink
+    from app.model.Chunk import Chunk
+    from app.model.NoteLink import NoteLink
 
 
 class Note(Base):
@@ -40,9 +39,7 @@ class Note(Base):
 
     wikilinks: Mapped[list[str]] = mapped_column(ARRAY(String), default=list)
 
-    file_modified_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True)
-    )
+    file_modified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
     chunks: Mapped[list["Chunk"]] = relationship(
         back_populates="note", cascade="all, delete-orphan", passive_deletes=True

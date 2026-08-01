@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 from pathlib import Path
 from dataclasses import dataclass
@@ -7,11 +6,11 @@ from typing import Iterator
 from itertools import islice
 import hashlib
 
+
 class Scanner:
     def __init__(self, extensions: set[str]):
 
         self.extensions = extensions or {".md", ".txt", ".pdf", ".log"}
-
 
     def _yield_files(self, relative_path: Path) -> Iterator[Path]:
 
@@ -34,23 +33,18 @@ class Scanner:
 
         abspath = filepath.resolve()
         relative_path = abspath.relative_to(root)
-        file_modified_at = datetime.fromtimestamp(
-            abspath.stat().st_mtime,
-            tz=UTC
-        )
+        file_modified_at = datetime.fromtimestamp(abspath.stat().st_mtime, tz=UTC)
 
-        return ScannerOutput(abspath, relative_path, content, content_hash, file_modified_at)
+        return ScannerOutput(
+            abspath, relative_path, content, content_hash, file_modified_at
+        )
 
     def _read_pdf(self, filepath: Path) -> str:
-        raise NotImplementedError(
-            f"PDF loader is not implemented for: {filepath}"
-        )
+        raise NotImplementedError(f"PDF loader is not implemented for: {filepath}")
 
     def scan_files(self, relative_path: Path, limit=100):
         for path in islice(self._yield_files(relative_path=relative_path), limit):
-
             yield self._process_file(path, relative_path)
-
 
 
 @dataclass

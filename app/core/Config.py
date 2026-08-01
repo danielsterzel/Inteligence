@@ -5,11 +5,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str = "Vault Intelligence"
-
     database_url: str
-
-    embedding_model: str = "intfloat/multilingual-e5-small"
-    embedding_dimension: int = 384
+    DOC_ROOT_DIR: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.core.config import settings
+from app.core.Config import settings
 
 
 app = FastAPI(

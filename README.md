@@ -26,3 +26,6 @@ a `Chunk` model that stores:
 - heading_levet (markdown heading level)
 - content
 - embedding (text embedding)
+## Possible improvements:
+- automatic image descriptions(during writing)
+- c

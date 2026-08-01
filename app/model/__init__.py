@@ -1,5 +1,5 @@
-from app.model.note import Note
-from app.model.chunk import Chunk
-from app.model.note_link import NoteLink
+from app.model.Note import Note
+from app.model.Chunk import Chunk
+from app.model.NoteLink import NoteLink
 
 __all__ = ["Note", "Chunk", "NoteLink"]

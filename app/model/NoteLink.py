@@ -3,19 +3,16 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey, String, Index
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db.base import Base
+from app.db.Base import Base
 
 if TYPE_CHECKING:
-    from app.model.note import Note
+    from app.model.Note import Note
 
 
 class NoteLink(Base):
     __tablename__ = "note_links"
 
-    __table_args__ = (Index(
-        "ix_note_links_target_note_id",
-        "target_note_id"
-    ),)
+    __table_args__ = (Index("ix_note_links_target_note_id", "target_note_id"),)
 
     source_note_id: Mapped[str] = mapped_column(
         ForeignKey("notes.id", ondelete="CASCADE"),

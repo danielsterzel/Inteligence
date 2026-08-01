@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -7,10 +6,10 @@ from dataclasses import dataclass
 import re
 
 if TYPE_CHECKING:
-    from app.indexing.scanner import ScannerOutput
+    from app.indexing.Scanner import ScannerOutput
+
 
 class NoteParser:
-
     WIKILINK_PATTERN = re.compile(r"\[\[([^\[\]]+)]]")
 
     @staticmethod
@@ -25,13 +24,11 @@ class NoteParser:
 
         return tags
 
-
     def _extract_wikilinks(self, content: str) -> list[str]:
 
         wikilinks = []
 
         for raw_link in self.WIKILINK_PATTERN.findall(content):
-
             wikilink = raw_link.split("|", maxsplit=1)[0].strip()
 
             wikilink_name = wikilink.split("#", maxsplit=1)[0].strip()
@@ -56,12 +53,17 @@ class NoteParser:
         wikilinks = self._extract_wikilinks(body)
         title = metadata.get("title") or scanned_file.relative_path.stem
 
-        return ParsedNote(title=title, frontmatter=metadata, content=body, tags=tags, wikilinks=wikilinks)
+        return ParsedNote(
+            title=title,
+            frontmatter=metadata,
+            content=body,
+            tags=tags,
+            wikilinks=wikilinks,
+        )
 
 
 @dataclass
 class ParsedNote:
-
     title: str
     frontmatter: dict
     content: str
