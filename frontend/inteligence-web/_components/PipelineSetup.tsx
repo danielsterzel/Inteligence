@@ -2,6 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import { FolderOpen, Play, CheckCircle, Circle, Loader2 } from "lucide-react";
+import { initPipeline } from "@/api/PipelineApi";
+import type { ChunkPipelineInit } from "@/type";
 
 type LogEntry = {
   text: string;
@@ -12,10 +14,11 @@ export function PipelineSetup() {
   const [path, setPath] = useState("");
   const [running, setRunning] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
-  const logEndRef = useRef<HTMLDivElement>(null);
+  const logContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    logEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = logContainerRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [log]);
 
   const handleRun = async () => {
@@ -46,6 +49,16 @@ export function PipelineSetup() {
       );
     }
 
+    const init: ChunkPipelineInit = {rootDir: path, limit: 100, extensions: []}
+
+   const chunkResponse =  await initPipeline(init);
+
+   if (!chunkResponse?.ok)
+    {
+      // set error message toast.
+      console.error("ERR", chunkResponse?.msg)
+    } 
+
     setRunning(false);
   };
 
@@ -74,6 +87,7 @@ export function PipelineSetup() {
         <button
           onClick={handleRun}
           disabled={!path.trim() || running}
+          suppressHydrationWarning
           className="flex items-center justify-center gap-2 bg-white text-black text-sm font-medium rounded-xl px-4 py-2.5 transition-opacity hover:opacity-80 disabled:opacity-20"
         >
           {running ? (
@@ -89,7 +103,7 @@ export function PipelineSetup() {
       <div className="w-px bg-zinc-800 self-stretch" />
 
       {/* Right — live log */}
-      <div className="flex-1 flex flex-col gap-2 overflow-y-auto max-h-40">
+      <div ref={logContainerRef} className="flex-1 flex flex-col gap-2 overflow-y-auto max-h-40">
         {log.length === 0 ? (
           <p className="text-sm text-zinc-600 my-auto">Pipeline log will appear here...</p>
         ) : (
@@ -106,7 +120,6 @@ export function PipelineSetup() {
             </div>
           ))
         )}
-        <div ref={logEndRef} />
       </div>
 
     </div>

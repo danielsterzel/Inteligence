@@ -22,6 +22,8 @@ class Chunker:
             strip_headers=False,
         )
 
+    # Split large markdown sections into smaller chunks to stay within
+    # the embedding model's maximum token limit.
     def chunk(self, parsed: "ParsedNote") -> Generator[Document]:
         chunks = self.splitter.split_text(parsed.content)
 

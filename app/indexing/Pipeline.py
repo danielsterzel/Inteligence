@@ -21,13 +21,13 @@ class Pipeline:
         extensions: set[str],
         limit: int | None,
         db: AsyncSession,
-        root_dir=Path(settings.DOC_ROOT_DIR),
+        root_dir=Path(settings.doc_root_dir),
     ):
         self.extensions = extensions
         self.scanner = Scanner(extensions=extensions)
         self.parser = NoteParser()
         self.chunker = Chunker()
-        self.root_dir = root_dir
+        self.root_dir = Path(root_dir)
         self.limit = limit
 
         self.note_repository = NoteRepository.NoteRepository(db=db)
@@ -59,7 +59,7 @@ class Pipeline:
             parsed_file = self.parser.parse(scan_result)
 
             note = Note(
-                relative_path=scan_result.relative_path,
+                relative_path=str(scan_result.relative_path),
                 title=parsed_file.title,
                 content_hash=scan_result.content_hash,
                 frontmatter=parsed_file.frontmatter,
