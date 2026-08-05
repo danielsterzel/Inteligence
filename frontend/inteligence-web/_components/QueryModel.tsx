@@ -27,13 +27,29 @@ export function QueryModel() {
     setLoading(true);
 
     // TODO: replace with real API call
-    await new Promise((r) => setTimeout(r, 1200));
+    // await new Promise((r) => {});
+    
+    const res = await fetch("http://127.0.0.1:8000/pipeline/rag", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        text: query
+      })
+    });
+
+    if(!res.ok)
+      {
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const data = await res.json()
+  
+
     setMessages((prev) => [
       ...prev,
       {
         role: "assistant",
-        content:
-          "This is where the RAG pipeline response will appear. The model will retrieve relevant chunks from your documents and generate an answer here.",
+        content: data.answer
       },
     ]);
     setLoading(false);

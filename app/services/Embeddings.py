@@ -25,3 +25,14 @@ class EmbeddingService:
         return EmbeddingOutput(
             text_embedding=embedding.tolist(), tokens=self.token_count(text)
         )
+
+    def embed_query(self, text: str) -> EmbeddingOutput:
+        embedding = self.model.encode(
+            f"query: {text}",
+            normalize_embeddings=True,
+        )
+
+        return EmbeddingOutput(
+            text_embedding=embedding.tolist(),
+            tokens=self.token_count(text),
+        )

@@ -4,7 +4,7 @@ from app.model.Note import Note
 from app.model.Chunk import Chunk
 from app.model.NoteLink import NoteLink
 
-from app.services.embeddings import EmbeddingService
+from app.services.Embeddings import EmbeddingService
 
 from app.repositories import NoteRepository, NoteLinkRepository, ChunkRepository
 

@@ -27,3 +27,22 @@ class ChunkPipelineInit(BaseModel):
 class ChunkPipelineResponse(BaseModel):
     msg: str
     ok: bool
+
+
+class SemanticSearchRequest(BaseModel):
+    text: str
+
+class SemanticSearchResult(BaseModel):
+    content: str
+    distance: float
+
+class SemanticSearchResponse(BaseModel):
+
+    chunks: list[SemanticSearchResult]
+    tokens: int
+
+class RAGRequest(BaseModel):
+    text: str
+
+class RAGResponse(BaseModel):
+    answer: str
